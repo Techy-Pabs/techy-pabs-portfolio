@@ -9,7 +9,7 @@ shipped: 2026-11-17
 tags: [backend]
 order: 4
 role: Solo, backend
-timeline: CodeAlpha internship · Nov to Dec 2026
+timeline: CodeAlpha internship · Nov 2026
 stack: [Django, Django REST Framework, PostgreSQL, Simple JWT, drf-spectacular, pytest, Docker]
 links:
   live: https://codealpha-eventreg.onrender.com

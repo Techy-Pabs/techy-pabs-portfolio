@@ -9,7 +9,7 @@ shipped: 2026-11-17
 tags: [backend]
 order: 5
 role: Solo, backend
-timeline: CodeAlpha internship · Nov to Dec 2026
+timeline: CodeAlpha internship · Nov 2026
 stack: [Flask, PostgreSQL, SQLAlchemy, Pydantic, Flask-Limiter, pytest, Docker]
 links:
   live: https://codealpha-urlshortener-0zcl.onrender.com

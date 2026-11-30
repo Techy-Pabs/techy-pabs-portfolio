@@ -10,7 +10,7 @@ tags: [backend]
 featured: true
 order: 2
 role: Solo, backend
-timeline: CodeAlpha internship · Nov to Dec 2026
+timeline: CodeAlpha internship · Nov 2026
 stack: [Django, Django REST Framework, PostgreSQL, Simple JWT, Cloudflare R2, drf-spectacular, pytest, Docker]
 links:
   live: https://codealpha-jobboard-lezq.onrender.com

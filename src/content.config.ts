@@ -44,7 +44,7 @@ const projects = defineCollection({
         // Optional cover for screens under 760 px (e.g. a tall phone-sized screenshot).
         // No alt of its own: both covers share one <picture>, so cover.alt describes them both.
         coverMobile: z.strictObject({ src: image() }).optional(),
-        // Optional terminal card for the home hero, shown when this is the latest ship.
+        // Optional terminal card for the home hero, shown when this is the hero project (heroProject in site.ts).
         terminal: z
           .strictObject({
             method: z.string(), // e.g. "POST"

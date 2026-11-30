@@ -7,9 +7,10 @@ kind: Restaurant operations API
 year: 2026
 shipped: 2026-11-30
 tags: [backend]
+featured: true
 order: 3
 role: Solo, backend
-timeline: CodeAlpha internship · Nov to Dec 2026
+timeline: CodeAlpha internship · Nov 2026
 stack: [Django, Django REST Framework, PostgreSQL, Simple JWT, drf-spectacular, pytest, Docker]
 links:
   live: https://codealpha-restaurant-usxa.onrender.com

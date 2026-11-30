@@ -1,14 +1,15 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import ArrowIcon from '../ArrowIcon.astro';
 import Button from '../Button.astro';
 import Pill from '../Pill.astro';
 import PortraitFrame from '../PortraitFrame.astro';
 import { newestFirst } from '../../lib/projects';
-import { heroStack, portraits } from '../../site';
+import { heroStack, portraits, site } from '../../site';
 
-// The most recently shipped project.
-const [latest] = (await getCollection('projects')).sort(newestFirst);
+// The project chosen in site.ts, or the newest shipped one if that slug doesn't exist.
+const featured =
+  (await getEntry('projects', site.heroProject)) ?? (await getCollection('projects')).sort(newestFirst)[0];
 
 // Each word is its own span so the words can rise in one after another.
 const headline = [
@@ -67,11 +68,11 @@ const terminalStart = headline.length * wordDelay + 400; // terminal starts once
       class="ml-auto w-[calc(100%-24px)] max-w-[396px] md:mx-auto lg:mr-0 xl:w-full xl:max-w-[460px]"
     >
       {
-        latest?.data.terminal && (
+        featured?.data.terminal && (
           // Starts just below the chin so it never covers the face.
           <div
             class="absolute top-[63.5%] -left-[6%] w-[92%] rounded-2xl border border-line bg-black/90 px-5 py-3.5 font-mono text-[12px] leading-[1.65] shadow-2xl shadow-black/60 backdrop-blur md:w-[85%] md:text-[13px]"
-            aria-label={`Example API call from ${latest.data.title}`}
+            aria-label={`Example API call from ${featured.data.title}`}
             role="group"
           >
             <div class="mb-2 flex gap-1.5" aria-hidden="true">
@@ -81,13 +82,13 @@ const terminalStart = headline.length * wordDelay + 400; // terminal starts once
             </div>
             {[
               <>
-                <span class="text-amber">{latest.data.terminal.method}</span> {latest.data.terminal.path}
+                <span class="text-amber">{featured.data.terminal.method}</span> {featured.data.terminal.path}
               </>,
-              <>"{latest.data.terminal.question}"</>,
+              <>"{featured.data.terminal.question}"</>,
               <span class="inline-flex items-center gap-1.5 text-text-muted">
-                <ArrowIcon /> {latest.data.terminal.trace}
+                <ArrowIcon /> {featured.data.terminal.trace}
               </span>,
-              <span class="text-amber">{latest.data.terminal.response}</span>,
+              <span class="text-amber">{featured.data.terminal.response}</span>,
             ].map((line, i) => (
               <p
                 class="w-fit max-w-full whitespace-nowrap text-white motion-safe:animate-type"
@@ -101,17 +102,17 @@ const terminalStart = headline.length * wordDelay + 400; // terminal starts once
       }
 
       {
-        latest && (
+        featured && (
           // Sits to the right of the head; hidden on phones, where there is no room beside the face.
           // From 1280 px the portrait is wider, so the tag sticks out a little less (4%) to stay on screen.
           <a
-            href={`/portfolio/${latest.id}`}
+            href={`/portfolio/${featured.id}`}
             class="absolute top-[-1%] -right-[6%] hidden rounded-xl xl:-right-[4%] border border-line bg-charcoal/85 px-4 py-2.5 shadow-xl shadow-black/50 backdrop-blur transition-colors hover:border-amber md:block"
           >
-            <span class="block font-mono text-[10px] tracking-widest text-text-muted uppercase">Latest ship</span>
+            <span class="block font-mono text-[10px] tracking-widest text-text-muted uppercase">Featured project</span>
             <span class="block text-[15px] font-semibold text-white">
-              {latest.data.title}
-              {latest.data.links.live && ', live'}
+              {featured.data.title}
+              {featured.data.links.live && ', live'}
             </span>
           </a>
         )

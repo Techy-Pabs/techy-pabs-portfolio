@@ -55,7 +55,7 @@ const [right, left] = parts.map((part) => part.image).filter((image) => image.sr
 
   <div class="grid gap-6 p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
     <div>
-      <p class="font-mono text-[13px] tracking-widest text-text-muted uppercase">Latest · {kind} · {year}</p>
+      <p class="font-mono text-[13px] tracking-widest text-text-muted uppercase">Featured · {kind} · {year}</p>
       <h3 class="mt-3 text-[clamp(2.25rem,3vw,2.5rem)] leading-tight">
         <!-- The link's ::after covers the whole card, so anywhere on it opens the case study. -->
         <a href={`/portfolio/${project.id}`} class="after:absolute after:inset-0 group-hover:text-amber">{title}</a>

@@ -22,6 +22,10 @@ export const site = {
   location: 'Lagos, Nigeria',
   city: 'Lagos',
   timezone: 'WAT (UTC+1)',
+  // The project the home hero shows (its code card and tag), by slug. Falls back to the newest project if not found.
+  heroProject: 'shopassist',
+  // The featured project shown as the large card in Selected work. The other featured ones follow, newest first.
+  featuredLead: 'job-board',
   replyTime: 'I usually reply within minutes during working hours (WAT).',
   // Shown in the footer on every page.
   description:
