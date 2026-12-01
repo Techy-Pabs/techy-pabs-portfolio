@@ -21,7 +21,7 @@ deliverables:
   - title: Clear status codes and errors
     body: 201 when something is created, 409 for a conflict, 410 for an expired link, and 400 that says what was wrong, like a list of the moves that are allowed.
   - title: Authentication and rate limits
-    body: JWT access and refresh tokens, and rate limits on the requests that need them, like login and sign-up, or creating short links.
+    body: JWT sign-in, with access and refresh tokens in the Django APIs. Login and sign-up are limited to 5 a minute in the three Django APIs, and creating short links to 10 a minute per IP address in the URL Shortener.
   - title: Race-condition tests
     body: Tests that release requests at the same moment, to prove the last seat, the last table or a burst of clicks is handled correctly.
 proof:

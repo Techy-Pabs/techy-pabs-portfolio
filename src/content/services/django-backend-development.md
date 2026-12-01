@@ -20,8 +20,8 @@ deliverables:
     body: Separate access for each kind of user, like employers and candidates, or customers, staff and managers. Records a user isn't allowed to see can answer 404, so the API doesn't confirm they exist.
   - title: Workflows that can't skip a step
     body: Fixed stages, like a hiring pipeline or an order going from placed to paid. Every move is saved in a history, and a wrong move is refused with the moves that are allowed.
-  - title: Database constraints
-    body: Rules like no double bookings, no overbooked events and stock that never goes below zero, enforced by PostgreSQL and checked by tests that send two requests at the same moment.
+  - title: Constraints and row locks
+    body: No double bookings, enforced by a PostgreSQL exclusion constraint. No overbooked events and no stock below zero, enforced by row locks, with a check constraint on stock as well. Each of these rules has a test that sends two requests at the same moment.
   - title: Swagger docs, CI and Docker
     body: Interactive API docs, a GitHub Actions pipeline that runs the linter and the tests on every push, and a Docker setup with a live deploy.
 proof:
@@ -34,7 +34,7 @@ faqs:
   - question: Why Django and Django REST Framework?
     answer: Django brings an admin, migrations and a database layer, and Django REST Framework adds serializers and permissions for the API. In all three projects the Django admin shows the records behind the API, like an application's full stage history or an order with its status history.
   - question: What happens when two people act at the same moment?
-    answer: The database settles it, with a row lock, an exclusion constraint or a unique constraint depending on the rule, and each one has a test that releases two requests together. In the Event Registration API that test failed 5 times out of 5 without the lock and passed 5 out of 5 with it.
+    answer: The database settles it. Event seats and ingredient stock are protected by row locks, and table bookings by an exclusion constraint, and each of these has a test that releases two requests together. In the Event Registration API that test failed 5 times out of 5 without the lock and passed 5 out of 5 with it.
   - question: How is it tested?
     answer: With pytest against a real PostgreSQL database, run by GitHub Actions on every push. The Event Registration, Job Board and Restaurant Management APIs have 207, 489 and 584 tests.
   - question: Can it handle file uploads?
