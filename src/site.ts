@@ -16,9 +16,9 @@ export const site = {
   // "Prefer a call?" on the Contact page. Swap for a Cal.com or Calendly link here when there is one.
   callLink: `https://wa.me/2347084361745?text=${encodeURIComponent("Hi Abraham, I'd like to book a call about a project.")}`,
   github: 'https://github.com/Techy-Pabs',
-  // Still to be supplied. Empty links are left out until filled in.
-  linkedin: '',
-  upwork: '',
+  // Profile links. Set one to '' and it is left out everywhere it would appear.
+  linkedin: 'https://www.linkedin.com/in/abraham-bassey',
+  upwork: 'https://www.upwork.com/freelancers/~01340cec3a26a0b62e',
   location: 'Lagos, Nigeria',
   city: 'Lagos',
   timezone: 'WAT (UTC+1)',

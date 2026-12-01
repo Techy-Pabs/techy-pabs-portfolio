@@ -9,8 +9,8 @@ const ids = { person: page('/#person'), business: page('/#business') };
 
 const address = { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'NG' };
 
-// Profiles still waiting to be filled in (LinkedIn, Upwork) are left out.
-const profiles = [site.github, site.linkedin, site.upwork].filter((url) => url !== '');
+// Any profile link left empty in site.ts is left out.
+const profiles = [site.github, site.linkedin, site.upwork].filter((url: string) => url !== '');
 
 export const person = () => ({
   '@context': 'https://schema.org',
