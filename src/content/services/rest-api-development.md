@@ -3,12 +3,12 @@ title: REST API development
 slug: rest-api-development
 order: 5
 shortName: REST API
-summary: Documented REST APIs with clear status codes, one error format, authentication and rate limits, and a live demo to try.
+summary: Documented REST APIs with clear status codes, error responses that say what went wrong, authentication and rate limits, and a live demo to try.
 tagline: Documented APIs your team can try before they build on them.
 hero:
   headline: REST APIs that say exactly what happened, and why.
   highlight: and why.
-  intro: Documented REST APIs with clear status codes, one consistent error format, authentication, rate limits and race-condition tests, deployed with a live demo your team can try.
+  intro: Documented REST APIs with clear status codes, error responses that say what went wrong, authentication, rate limits and race-condition tests, deployed with a live demo your team can try.
   cta: Discuss your API
   image:
     src: ../../assets/projects/url-shortener/code-taken.webp
@@ -42,4 +42,4 @@ faqs:
 closing: Need an API your team can rely on?
 ---
 
-Documented REST APIs with clear status codes, one consistent error format, authentication, rate limits and race-condition tests, deployed with a live demo your team can try.
+Documented REST APIs with clear status codes, error responses that say what went wrong, authentication, rate limits and race-condition tests, deployed with a live demo your team can try.
