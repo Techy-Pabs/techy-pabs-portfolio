@@ -4,9 +4,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 import WorkHero from '../../components/portfolio/WorkHero.astro';
 import WorkList from '../../components/portfolio/WorkList.astro';
-import { newestFirst } from '../../lib/projects';
+import { pinnedFirst } from '../../lib/projects';
+import { site } from '../../site';
 
-const projects = (await getCollection('projects')).sort(newestFirst);
+// The project chosen in site.ts (portfolioPin) first, then the rest newest first.
+const projects = pinnedFirst(await getCollection('projects'), site.portfolioPin);
 ---
 
 <BaseLayout

@@ -3,7 +3,7 @@
 */
 
 export interface TimelineEntry {
-  year: number | string; // a number sorts by year; text stays at the end
+  year: number | string; // a number sorts as 1 January of that year (timeline is oldest first); text stays at the end
   title: string;
   text: string;
 }

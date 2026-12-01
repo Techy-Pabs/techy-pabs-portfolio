@@ -3,20 +3,33 @@ import { getCollection } from 'astro:content';
 import Pill from '../Pill.astro';
 import { about, type TimelineEntry } from '../../data/about';
 
-type Row = TimelineEntry & { href?: string }; // project entries link to their case study
+// `when` is what the date column shows; `sortTime` puts the rows in order.
+type Row = Omit<TimelineEntry, 'year'> & { when: string; sortTime: number; href?: string };
+
+// Ship dates are plain dates (midnight UTC), so they are read and shown in UTC to keep the right month.
+const monthYear = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 // Every shipped project becomes a timeline entry, using its project file's title and ship date.
 const projects = await getCollection('projects');
-const projectEntries: Row[] = projects.map((project) => ({
-  year: project.data.shipped.getFullYear(),
+const projectRows: Row[] = projects.map((project) => ({
+  when: monthYear.format(project.data.shipped), // e.g. "Nov 2026"
+  sortTime: project.data.shipped.getTime(),
   title: `Shipped ${project.data.title}`,
   text: about.journey.projectNotes[project.id] ?? project.data.summary,
   href: `/portfolio/${project.id}`,
 }));
 
-// Newest year first; entries without a real year yet (placeholders) keep their order at the end.
-const yearValue = (entry: TimelineEntry) => (typeof entry.year === 'number' ? entry.year : -Infinity);
-const timeline: Row[] = [...projectEntries, ...about.journey.entries].sort((a, b) => yearValue(b) - yearValue(a));
+// Other milestones only have a year: they sort as 1 January of it. Text placeholders go to the end.
+const milestoneRows: Row[] = about.journey.entries.map(({ year, ...entry }) => ({
+  ...entry,
+  when: String(year),
+  sortTime: typeof year === 'number' ? Date.UTC(year, 0, 1) : Infinity,
+}));
+
+// Oldest first, by full date. Same-day entries are ordered by title so the order never shifts between builds.
+const timeline = [...projectRows, ...milestoneRows].sort(
+  (a, b) => a.sortTime - b.sortTime || a.title.localeCompare(b.title),
+);
 ---
 
 <section class="bg-light py-24 text-charcoal md:py-28">
@@ -30,7 +43,7 @@ const timeline: Row[] = [...projectEntries, ...about.journey.entries].sort((a, b
       {
         timeline.map((entry) => (
           <li class="grid gap-2 border-b border-black/10 py-7 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-6">
-            <p class="pt-1 font-mono text-sm text-text-muted-light">{entry.year}</p>
+            <p class="pt-1 font-mono text-sm text-text-muted-light">{entry.when}</p>
             <div>
               <h3 class="text-[22px] leading-tight">
                 {entry.href ? (

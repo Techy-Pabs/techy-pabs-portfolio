@@ -26,6 +26,9 @@ export const site = {
   heroProject: 'shopassist',
   // The featured project shown as the large card in Selected work. The other featured ones follow, newest first.
   featuredLead: 'job-board',
+  // The project listed first on the Portfolio page, by slug. The rest follow newest first.
+  // Leave it empty ('') to list every project newest first.
+  portfolioPin: 'shopassist' as string,
   replyTime: 'I usually reply within minutes during working hours (WAT).',
   // Shown in the footer on every page.
   description:

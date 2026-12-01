@@ -4,19 +4,22 @@ import { projectTags } from '../../lib/projects';
 import ProjectRow from './ProjectRow.astro';
 
 interface Props {
-  projects: CollectionEntry<'projects'>[]; // already sorted newest first
+  projects: CollectionEntry<'projects'>[]; // already in display order (see src/pages/portfolio/index.astro)
 }
 
 const { projects } = Astro.props;
 
+// "All" always shows. A tag filter only shows once at least one project has that tag.
 const filters = [
   { value: 'all', label: 'All', noun: '', count: projects.length },
-  ...projectTags.map(({ tag, label, noun }) => ({
-    value: tag,
-    label,
-    noun,
-    count: projects.filter((project) => project.data.tags.includes(tag)).length,
-  })),
+  ...projectTags
+    .map(({ tag, label, noun }) => ({
+      value: tag,
+      label,
+      noun,
+      count: projects.filter((project) => project.data.tags.includes(tag)).length,
+    }))
+    .filter((filter) => filter.count > 0),
 ];
 
 const emptyMessage = (noun: string) =>
