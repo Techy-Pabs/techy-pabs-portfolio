@@ -5,14 +5,18 @@ import ArrowIcon from '../ArrowIcon.astro';
 interface Props {
   service: CollectionEntry<'services'>;
   number: number;
+  class?: string;
 }
 
-const { service, number } = Astro.props;
+const { service, number, class: className } = Astro.props;
 const { title, summary, proof } = service.data;
 ---
 
 <li
-  class="flex flex-col rounded-card border-t-4 border-amber bg-light p-8 text-charcoal transition-transform duration-300 motion-safe:hover:-translate-y-1.5"
+  class:list={[
+    'flex flex-col rounded-card border-t-4 border-amber bg-light p-8 text-charcoal transition-transform duration-300 motion-safe:hover:-translate-y-1.5',
+    className,
+  ]}
 >
   <p class="font-mono text-[13px] text-text-muted-light">{String(number).padStart(2, '0')}</p>
   <h3 class="mt-5 text-[26px] leading-tight">{title}</h3>

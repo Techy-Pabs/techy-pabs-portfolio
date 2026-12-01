@@ -127,6 +127,8 @@ const services = defineCollection({
           section: z.enum(caseStudySections),
           label: z.string(),
         }),
+        // Optional: other shipped projects that also prove the service, listed under the main proof.
+        moreProof: z.array(reference('projects')).default([]),
         faqTitle: z.string(),
         faqs: z.array(z.strictObject({ question: z.string(), answer: z.string() })).min(1),
         closing: z.string(), // heading of the amber call to action

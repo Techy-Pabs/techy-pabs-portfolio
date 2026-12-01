@@ -7,9 +7,10 @@ import Pill from '../Pill.astro';
 interface Props {
   service: CollectionEntry<'services'>;
   project: CollectionEntry<'projects'>; // the project named in the service's proof
+  more?: CollectionEntry<'projects'>[]; // other projects that also prove it (moreProof)
 }
 
-const { service, project } = Astro.props;
+const { service, project, more = [] } = Astro.props;
 const { proof } = service.data;
 const { title, summary, timeline, cover } = project.data;
 const duration = timeline.split(' · ')[0]; // "3 weeks · Oct to Nov 2026" -> "3 weeks"
@@ -47,5 +48,30 @@ const duration = timeline.split(' · ')[0]; // "3 weeks · Oct to Nov 2026" -> "
         </a>
       </div>
     </article>
+
+    {
+      more.length > 0 && (
+        <>
+          <h3 class="mt-14 font-mono text-[13px] tracking-widest text-text-muted uppercase">Also built with this</h3>
+          <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {more.map((other) => (
+              <li>
+                <a
+                  href={`/portfolio/${other.id}`}
+                  class="group flex h-full flex-col rounded-card border border-line bg-charcoal p-6 transition-colors hover:border-amber"
+                >
+                  <span class="font-mono text-[12px] tracking-widest text-text-muted uppercase">{other.data.kind}</span>
+                  <span class="mt-2 text-[20px] leading-tight font-semibold">{other.data.title}</span>
+                  <span class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-amber">
+                    Case study
+                    <ArrowIcon class="transition-transform motion-safe:group-hover:translate-x-1" />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
   </div>
 </section>

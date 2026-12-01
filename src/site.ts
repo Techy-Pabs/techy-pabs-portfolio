@@ -44,7 +44,7 @@ export const navLinks = [
 ] as const;
 
 // The small mono list under the hero buttons.
-export const heroStack = ['Python', 'FastAPI', 'PostgreSQL', 'RAG', 'LLM APIs', 'Docker'];
+export const heroStack = ['Python', 'Django', 'FastAPI', 'PostgreSQL', 'RAG', 'LLM APIs', 'Docker'];
 
 // The scrolling strip under the hero.
 export const capabilities = ['RAG pipelines', 'LLM integration', 'Auth and security', 'Database design', 'Cloud deployment'];

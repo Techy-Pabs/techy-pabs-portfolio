@@ -4,6 +4,14 @@ import ServiceCard from './ServiceCard.astro';
 import { getServices } from '../../lib/services';
 
 const services = await getServices();
+
+// Three cards per row on wide screens (each spans 2 of 6 columns). When the last row isn't full,
+// its cards widen to fill it: two cards take half each, a single card takes the whole row.
+const leftover = services.length % 3;
+const span = (i: number) => {
+  if (leftover === 0 || i < services.length - leftover) return 'lg:col-span-2';
+  return leftover === 2 ? 'lg:col-span-3' : 'lg:col-span-6';
+};
 ---
 
 <section class="bg-charcoal py-24 md:py-28">
@@ -18,8 +26,8 @@ const services = await getServices();
       </p>
     </div>
 
-    <ul class="mt-14 grid gap-4 lg:grid-cols-3">
-      {services.map((service, i) => <ServiceCard service={service} number={i + 1} />)}
+    <ul class="mt-14 grid gap-4 lg:grid-cols-6">
+      {services.map((service, i) => <ServiceCard service={service} number={i + 1} class={span(i)} />)}
     </ul>
   </div>
 </section>

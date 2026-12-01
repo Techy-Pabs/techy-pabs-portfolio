@@ -1,7 +1,7 @@
 ---
 // One page per service, built from its file in src/content/services.
 import type { GetStaticPaths } from 'astro';
-import { getEntry } from 'astro:content';
+import { getEntries, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CtaBlock from '../../components/CtaBlock.astro';
 import Faq from '../../components/Faq.astro';
@@ -24,6 +24,7 @@ export const getStaticPaths = (async () => {
 const { service, related } = Astro.props;
 const project = await getEntry(service.data.proof.project); // the schema guarantees it exists
 if (!project) throw new Error(`Proof project missing for ${service.id}`);
+const moreProjects = await getEntries(service.data.moreProof); // the other projects that also prove it
 ---
 
 <BaseLayout
@@ -36,7 +37,7 @@ if (!project) throw new Error(`Proof project missing for ${service.id}`);
 >
   <ServiceHero service={service} project={project} />
   <ServiceDeliverables service={service} />
-  <ServiceProof service={service} project={project} />
+  <ServiceProof service={service} project={project} more={moreProjects} />
 
   <section class="bg-black pb-20">
     <div class="container-site">
